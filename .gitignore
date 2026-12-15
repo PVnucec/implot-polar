@@ -1,0 +1,9 @@
+# Build output (contains FetchContent clones of imgui/implot/glfw under build/_deps)
+build/
+
+# ImGui runtime state
+imgui.ini
+
+# OS/editor noise
+.DS_Store
+*.swp
