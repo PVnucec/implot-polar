@@ -20,7 +20,7 @@ int main(int, char**) {
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-    GLFWwindow* window = glfwCreateWindow(1280, 720, "implot_polar demo", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1360, 560, "implot_polar demo", nullptr, nullptr);
     if (!window)
         return 1;
     glfwMakeContextCurrent(window);
@@ -63,11 +63,14 @@ int main(int, char**) {
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        ImGui::SetNextWindowSize(ImVec2(900, 480), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize(ImVec2(1300, 520), ImGuiCond_FirstUseEver);
         ImGui::Begin("implot_polar demo");
 
         if (ImPlotPolar::BeginPolarPlot("Cardioid r = 1 + cos(theta)", ImVec2(400, 400))) {
             ImPlotPolar::SetupPolarLimits(2.0);
+            ImPlotPolarStyle st;
+            st.AngularDivisions = 8; // 45-degree (pi/4) spokes
+            ImPlotPolar::SetupPolarStyle(st);
             ImPlotPolar::PlotPolarLine("cardioid", theta, cardioid, N);
             ImPlotPolar::EndPolarPlot();
         }
@@ -81,15 +84,15 @@ int main(int, char**) {
             ImPlotPolar::PlotPolarLine("spiral", sp_deg, spiral_r, N);
             ImPlotPolar::EndPolarPlot();
         }
-
-        ImGui::Spacing();
+        ImGui::SameLine();
         if (ImPlotPolar::BeginPolarPlot("Random scatter (degrees)", ImVec2(400, 400), ImPlotPolarFlags_Degrees)) {
             ImPlotPolar::SetupPolarLimits(2.0);
             ImPlotPolar::PlotPolarScatter("pts", sc_t, sc_r, M);
             ImPlotPolar::EndPolarPlot();
         }
-        ImGui::SameLine();
-        ImGui::BeginChild("readout", ImVec2(400, 400), true);
+
+        ImGui::Spacing();
+        ImGui::BeginChild("readout", ImVec2(400, 60), true);
         ImGui::Text("hover a polar plot to read (theta, r):");
         if (ImPlotPolar::IsPolarHovered()) {
             const ImPlotPoint p = ImPlotPolar::GetPolarMousePos();

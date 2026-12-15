@@ -1,6 +1,12 @@
 # implot_polar
 
 Native polar (r, θ) plotting for [ImPlot](https://github.com/epezent/implot) / Dear ImGui.
+Source: https://github.com/PVnucec/implot-polar
+
+![demo](docs/polar_demo.png)
+
+Cardioid with 45° (π/4) spokes, a spiral and a random scatter — all on polar
+grids, straight from `(theta, r)` input arrays.
 
 ImPlot has no built-in polar axes. `implot_polar` wraps a regular 2D ImPlot plot
 with hidden Cartesian axes, draws a polar grid (concentric rings, angular spokes,
@@ -70,7 +76,7 @@ Via FetchContent directly from GitHub:
 include(FetchContent)
 FetchContent_Declare(
     implot_polar
-    GIT_REPOSITORY https://github.com/YOUR-USERNAME/implot-polar.git
+    GIT_REPOSITORY https://github.com/PVnucec/implot-polar.git
     GIT_TAG        main
 )
 FetchContent_MakeAvailable(implot_polar)

@@ -30,6 +30,7 @@
 // Multiple series can be plotted on the same grid by calling PlotPolar* more
 // than once between BeginPolarPlot/EndPolarPlot.
 //
+// Source: https://github.com/PVnucec/implot-polar
 // Requires Dear ImGui + ImPlot (tested with ImGui v1.90.4 / ImPlot v0.16).
 // MIT license.
 

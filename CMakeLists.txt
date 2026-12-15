@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(implot_polar VERSION 1.0.0 LANGUAGES CXX)
+project(implot_polar VERSION 0.3.0 LANGUAGES CXX)
 
 # Demo is built only when this project is configured standalone. When you
 # include implot_polar from another project (add_subdirectory / FetchContent),
